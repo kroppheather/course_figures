@@ -4,17 +4,17 @@ sat.e <- function(T){
 
 tempP <- seq(-10,35,by=0.1)
 plot(tempP,sat.e(tempP), type="l", ylab="Vapor pressure (KPa)", xlab="Temperature (C)", ylim=c(0,6),
-     xlim=c(0,36),axes=FALSE, lwd=2)
+     xlim=c(0,37),axes=FALSE, lwd=2, xaxs="i",yaxs="i")
 axis(1, seq(-10,35,by=5) )
 axis(2,seq(0,6,by=0.5), las=2)
 text(36,sat.e(35)+0.15, "100%")
 gridx <- seq(0,35,by=5)
 for(i in 1:length(gridx)){
-  abline(v=gridx[i], col="gray80", lty=3)
+  abline(v=gridx[i], col="gray30", lty=3)
 }
 gridy <- seq(0,6,by=0.5)
 for(i in 1:length(gridy)){
-  abline(h=gridy[i], col="gray80", lty=3)
+  lines(seq(0,35, length.out=50),rep(gridy[i],50), col="gray30", lty=3)
 }
 
 for(i in 1:9){
